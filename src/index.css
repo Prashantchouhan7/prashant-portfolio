@@ -1,0 +1,540 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 24rem;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.75rem;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Remove tap highlight box and tap delay across all touchable controls */
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Android hardware acceleration & performance optimization */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+
+  html.dark body {
+    background-color: #030712;
+    color: #f1f5f9;
+  }
+  
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Smooth momentum scrolling for all touch areas */
+  .overflow-y-auto,
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Utility for scrollable mobile horizontal chips without ugly scrollbars */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.25);
+    color: #059669;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(16, 185, 129, 0.3);
+    color: #34d399;
+  }
+}
+
+/* Light 3D Professional coordinate grid pattern */
+.bg-light-3d-grid {
+  background-image:
+    linear-gradient(
+      rgba(15, 23, 42, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+/* Dark mode technical grid pattern */
+.bg-dark-grid {
+  background-image:
+    linear-gradient(
+      rgba(16, 185, 129, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(16, 185, 129, 0.05) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+/* 3D Multi-Layered Elevation Shadows */
+.shadow-3d-card {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 10px 25px -5px rgba(15, 23, 42, 0.06),
+    0 20px 48px -12px rgba(16, 185, 129, 0.08);
+}
+
+.shadow-3d-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shadow-3d-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.05),
+    0 20px 35px -8px rgba(15, 23, 42, 0.09),
+    0 25px 50px -12px rgba(16, 185, 129, 0.16);
+}
+
+/* Text glow & gradient animations */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wave-hand {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(16, 185, 129, 0.5));
+  }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: text-shimmer 4s ease-in-out infinite;
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 75% 75%;
+  animation: wave-hand 2.2s infinite ease-in-out;
+}
+
+.animate-float-subtle {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Traveling comet beam for dividers and lines */
+@keyframes traveling-beam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+.animate-traveling-beam {
+  animation: traveling-beam 4.5s ease-in-out infinite;
+}
+
+/* Vertical energy pulse for timeline tracks */
+@keyframes glow-line-vertical {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+.animate-glow-line-vertical {
+  animation: glow-line-vertical 3.8s ease-in-out infinite;
+}
+
+/* Subtle architectural particle drift */
+@keyframes particle-drift {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-16px) rotate(180deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+.animate-particle-drift {
+  animation: particle-drift 14s ease-in-out infinite;
+}
+
+/* Subtle breathing glow */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Infinite seamless tech stack marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+/* Slow ambient orb drift for living background depth */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.05);
+  }
+}
+
+.animate-orb-float {
+  animation: orb-float 16s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: orb-drift 20s ease-in-out infinite;
+}
+
+/* Subtle glossy sheen sweep on primary CTAs */
+@keyframes button-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-button-sheen {
+  animation: button-sheen 3.6s ease-in-out infinite;
+}
+
+/* --- prichard.hu-inspired signature motion engine --- */
+
+/* 1. Monogram SVG stroke-draw & fill reveal */
+@keyframes logo-draw {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-fill {
+  0% {
+    fill-opacity: 0;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+.preloader-logo-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    logo-draw 0.85s cubic-bezier(0.645, 0.045, 0.355, 1) var(--path-delay, 0s) forwards,
+    logo-fill 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(var(--path-delay, 0s) + 0.78s) forwards;
+}
+
+/* 2. Four-stage orbital atmospheric gradient orbs (20s loop) */
+@keyframes float-orb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(48px, -28px, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-28px, 46px, 0) scale(0.95);
+  }
+  75% {
+    transform: translate3d(-44px, -18px, 0) scale(1.04);
+  }
+}
+
+.animate-float-orb {
+  animation: float-orb 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3. Rising ambient luminous particles */
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 102vh, 0) scale(0.3);
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14vh, 0) scale(1);
+  }
+}
+
+.animate-particle-float {
+  animation: particle-float var(--particle-duration, 18s) linear var(--particle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* 4. Signature vertical drawing & retracting scroll indicator line */
+@keyframes scroll-line {
+  0% {
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  48% {
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+  52% {
+    transform-origin: bottom;
+    transform: scaleY(1);
+  }
+  100% {
+    transform-origin: bottom;
+    transform: scaleY(0);
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 5. Pulsing architectural glow hairlines */
+@keyframes glow-line-pulse {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+.animate-glow-line {
+  animation: glow-line-pulse 4s ease-in-out infinite;
+}
+
+/* 6. Diagonal luminous light sweep across hovered showcase cards */
+@keyframes card-light-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-card-light-sweep {
+  animation: card-light-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 7. Flowing gradient wave for highlighted typography & buttons */
+@keyframes gradient-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-wave {
+  background-size: 200% auto;
+  animation: gradient-wave 4.2s ease-in-out infinite;
+}
+
+/* Respect iOS/Android system Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-shimmer,
+  .animate-wave,
+  .animate-float-subtle,
+  .animate-glow-pulse,
+  .animate-traveling-beam,
+  .animate-glow-line-vertical,
+  .animate-particle-drift,
+  .animate-pulse-slow,
+  .animate-marquee,
+  .animate-orb-float,
+  .animate-orb-drift,
+  .animate-button-sheen,
+  .preloader-logo-path,
+  .animate-float-orb,
+  .animate-particle-float,
+  .animate-scroll-line,
+  .animate-glow-line,
+  .animate-card-light-sweep,
+  .animate-gradient-wave {
+    animation: none !important;
+  }
+}
